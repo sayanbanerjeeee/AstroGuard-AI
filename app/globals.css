@@ -1,0 +1,216 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* NASA Official Color System - Clean professional look */
+  --background: #f1f1f1;
+  --foreground: #212121;
+  --card: #ffffff;
+  --card-foreground: #212121;
+  --popover: #ffffff;
+  --popover-foreground: #212121;
+  /* NASA Primary Blue */
+  --primary: #0b3d91;
+  --primary-foreground: #ffffff;
+  /* NASA Lighter Blue for accents */
+  --secondary: #dce4ef;
+  --secondary-foreground: #212121;
+  --muted: #aeb0b5;
+  --muted-foreground: #5b616b;
+  /* NASA Accent Blue */
+  --accent: #105bd8;
+  --accent-foreground: #ffffff;
+  /* NASA Red for destructive/alerts */
+  --destructive: #dd361c;
+  --destructive-foreground: #ffffff;
+  --border: #d6d7d9;
+  --input: #ffffff;
+  --ring: #0b3d91;
+
+  /* Status colors - NASA palette */
+  --success: #2e8540;
+  --warning: #ff9d1e;
+  --critical: #dd361c;
+  --info: #02bfe7;
+
+  /* Chart colors - NASA palette */
+  --chart-1: #0b3d91;
+  --chart-2: #105bd8;
+  --chart-3: #2e8540;
+  --chart-4: #ff9d1e;
+  --chart-5: #dd361c;
+
+  --radius: 0.5rem;
+  --sidebar: #061f4a;
+  --sidebar-foreground: #ffffff;
+  --sidebar-primary: #02bfe7;
+  --sidebar-primary-foreground: #061f4a;
+  --sidebar-accent: #0b3d91;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #105bd8;
+  --sidebar-ring: #02bfe7;
+}
+
+@theme inline {
+  --font-sans: "Inter", "Inter Fallback", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "JetBrains Mono Fallback", monospace;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-critical: var(--critical);
+  --color-info: var(--info);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 2px);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) + 2px);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* NASA-style clean card styling - no glassmorphism */
+.nasa-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1), 0 1px 2px rgba(0, 0, 0, 0.06);
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.nasa-card:hover {
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1), 0 2px 4px rgba(0, 0, 0, 0.06);
+}
+
+/* NASA header bar style */
+.nasa-header {
+  background: linear-gradient(to right, #061f4a, #0b3d91);
+  border-bottom: 3px solid #dd361c;
+}
+
+/* NASA accent bar */
+.nasa-accent-bar {
+  height: 4px;
+  background: linear-gradient(to right, #dd361c, #ff9d1e);
+}
+
+/* Pulse animation for live indicators */
+@keyframes pulse-dot {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.pulse-live {
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+
+/* Typing animation for AI */
+@keyframes bounce-dot {
+  0%,
+  80%,
+  100% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(-6px);
+  }
+}
+
+.typing-dot {
+  animation: bounce-dot 1.4s ease-in-out infinite;
+}
+
+.typing-dot:nth-child(1) {
+  animation-delay: 0s;
+}
+
+.typing-dot:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.typing-dot:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+/* Scrollbar styling - NASA style */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #aeb0b5;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #5b616b;
+}
+
+/* Status indicator styles */
+.status-success {
+  background-color: #e7f4e4;
+  border-left: 4px solid #2e8540;
+}
+
+.status-warning {
+  background-color: #ffebd1;
+  border-left: 4px solid #ff9d1e;
+}
+
+.status-critical {
+  background-color: #f9e0de;
+  border-left: 4px solid #dd361c;
+}
+
+.status-info {
+  background-color: #e1f3f8;
+  border-left: 4px solid #02bfe7;
+}
